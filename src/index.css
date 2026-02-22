@@ -1,0 +1,391 @@
+/* ═══════════════════════════════════════════════
+   🪼  Jellyfish — Deep Sea Terminal Stylesheet
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --sea-deepest: #000814;
+  --sea-deep: #001d3d;
+  --sea-mid: #003566;
+  --glow-cyan: #99f6e4;
+  --glow-aqua: #5eead4;
+  --glow-dim: #2dd4bf40;
+  --glow-soft: #99f6e430;
+  --text-primary: #ccfbf1;
+  --text-dim: #99f6e460;
+  --text-error: #f87171;
+  --text-done: #99f6e430;
+  --glass-bg: rgba(0, 29, 61, 0.35);
+  --glass-border: rgba(153, 246, 228, 0.08);
+  --glass-glow: rgba(153, 246, 228, 0.03);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  background: linear-gradient(170deg, var(--sea-deepest) 0%, var(--sea-deep) 50%, #002855 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Terminal Container ─── */
+
+.terminal {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+
+/* ─── Header ─── */
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px 14px 0 0;
+  user-select: none;
+}
+
+.terminal-title {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--glow-cyan);
+  text-shadow: 0 0 12px var(--glow-soft), 0 0 30px var(--glow-dim);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.terminal-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--glow-dim);
+  display: block;
+}
+
+.terminal-dots i:first-child { background: #f8717140; }
+.terminal-dots i:nth-child(2) { background: #fbbf2440; }
+.terminal-dots i:last-child { background: #99f6e440; }
+
+/* ─── Output Area ─── */
+
+.terminal-output {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 20px 12px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-left: 1px solid var(--glass-border);
+  border-right: 1px solid var(--glass-border);
+}
+
+/* Custom scrollbar */
+.terminal-output::-webkit-scrollbar {
+  width: 4px;
+}
+.terminal-output::-webkit-scrollbar-track {
+  background: transparent;
+}
+.terminal-output::-webkit-scrollbar-thumb {
+  background: var(--glow-dim);
+  border-radius: 4px;
+}
+
+/* ─── Output Lines ─── */
+
+.output-line {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: bubble-rise 1.2s ease-out forwards;
+  white-space: pre-wrap;
+  word-break: break-all;
+  min-height: 1.7em;
+}
+
+.output-line.visible {
+  /* class added by JS to trigger animation */
+}
+
+@keyframes bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.output-command {
+  color: var(--glow-cyan);
+  text-shadow: 0 0 8px var(--glow-soft);
+}
+
+.prompt-echo {
+  color: var(--glow-aqua);
+  opacity: 0.5;
+  font-size: 13px;
+}
+
+.output-error {
+  color: var(--text-error);
+  opacity: 0.85;
+  text-shadow: 0 0 6px rgba(248, 113, 113, 0.2);
+}
+
+.output-system {
+  color: var(--text-primary);
+  opacity: 0.75;
+}
+
+.output-task {
+  color: var(--glow-cyan);
+  text-shadow: 0 0 6px var(--glow-soft);
+}
+
+.output-task-done {
+  color: var(--text-done);
+  text-shadow: none;
+}
+
+.output-welcome {
+  color: var(--glow-cyan);
+  text-shadow: 0 0 14px var(--glow-dim), 0 0 40px rgba(153, 246, 228, 0.06);
+  text-align: center;
+}
+
+/* ─── Inline Highlight Classes ─── */
+
+.hl-cmd {
+  color: var(--glow-aqua);
+  font-weight: 400;
+  text-shadow: 0 0 8px var(--glow-dim);
+}
+
+.hl-arg {
+  color: var(--text-primary);
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.hl-key {
+  color: var(--glow-aqua);
+  border: 1px solid var(--glow-dim);
+  border-radius: 3px;
+  padding: 0 5px;
+  font-size: 12px;
+}
+
+.hl-id {
+  color: var(--glow-aqua);
+  font-weight: 500;
+  text-shadow: 0 0 6px var(--glow-dim);
+}
+
+.hl-id.dim {
+  opacity: 0.35;
+  text-shadow: none;
+}
+
+.hl-success {
+  color: var(--glow-aqua);
+  text-shadow: 0 0 12px var(--glow-dim);
+}
+
+.hl-done {
+  color: var(--glow-dim);
+}
+
+.hl-remove {
+  color: var(--text-error);
+  opacity: 0.7;
+}
+
+.todo-icon {
+  color: var(--glow-aqua);
+  text-shadow: 0 0 8px var(--glow-dim);
+}
+
+.done-icon {
+  color: var(--text-done);
+}
+
+.done-text {
+  text-decoration: line-through;
+  opacity: 0.4;
+}
+
+.glow-strong {
+  font-weight: 500;
+  font-size: 18px;
+  text-shadow: 0 0 20px var(--glow-dim), 0 0 50px rgba(153, 246, 228, 0.08);
+  letter-spacing: 0.15em;
+}
+
+/* ─── Input Row ─── */
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-top: 1px solid rgba(153, 246, 228, 0.04);
+  border-radius: 0 0 14px 14px;
+  margin-bottom: 20px;
+}
+
+.prompt {
+  color: var(--glow-aqua);
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0.6;
+  text-shadow: 0 0 10px var(--glow-soft);
+  flex-shrink: 0;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--glow-cyan);
+  font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+  font-size: 14px;
+  font-weight: 300;
+  caret-color: var(--glow-cyan);
+  text-shadow: 0 0 8px var(--glow-soft);
+  letter-spacing: 0.02em;
+}
+
+.terminal-input::placeholder {
+  color: var(--text-dim);
+}
+
+/* ─── Breathing Caret via custom block ─── */
+
+.terminal-input-row {
+  position: relative;
+}
+
+@keyframes caret-breathe {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.15; }
+}
+
+.terminal-input-row::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 1.2em;
+  background: var(--glow-cyan);
+  box-shadow: 0 0 8px var(--glow-dim), 0 0 20px var(--glow-soft);
+  animation: caret-breathe 2.8s ease-in-out infinite;
+  vertical-align: middle;
+  border-radius: 1px;
+  margin-left: -2px;
+  pointer-events: none;
+}
+
+/* Hide the native caret since we have our custom one */
+.terminal-input {
+  caret-color: transparent;
+}
+
+/* ─── Ambient ocean glow on terminal border ─── */
+
+@keyframes border-pulse {
+  0%, 100% { border-color: rgba(153, 246, 228, 0.08); }
+  50% { border-color: rgba(153, 246, 228, 0.14); }
+}
+
+.terminal-header {
+  animation: border-pulse 6s ease-in-out infinite;
+}
+
+/* ─── Vignette overlay ─── */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 8, 20, 0.6) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Selection ─── */
+
+::selection {
+  background: rgba(153, 246, 228, 0.15);
+  color: var(--glow-cyan);
+}
+
+/* ─── Responsiveness ─── */
+
+@media (max-width: 640px) {
+  .terminal {
+    padding: 10px 10px 0;
+  }
+
+  .terminal-header {
+    padding: 10px 14px;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .terminal-output {
+    padding: 14px 14px 8px;
+  }
+
+  .terminal-input-row {
+    padding: 12px 14px;
+    border-radius: 0 0 10px 10px;
+    margin-bottom: 10px;
+  }
+
+  .prompt {
+    font-size: 11px;
+  }
+
+  .terminal-input {
+    font-size: 13px;
+  }
+
+  body {
+    font-size: 13px;
+  }
+}
