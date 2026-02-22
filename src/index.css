@@ -176,7 +176,7 @@ body {
 }
 
 .output-task-done {
-  color: var(--text-done);
+  color: rgba(153, 246, 228, 0.55);
   text-shadow: none;
 }
 
@@ -215,7 +215,7 @@ body {
 }
 
 .hl-id.dim {
-  opacity: 0.35;
+  opacity: 0.55;
   text-shadow: none;
 }
 
@@ -239,12 +239,13 @@ body {
 }
 
 .done-icon {
-  color: var(--text-done);
+  color: rgba(153, 246, 228, 0.5);
 }
 
 .done-text {
   text-decoration: line-through;
-  opacity: 0.4;
+  text-decoration-color: rgba(153, 246, 228, 0.3);
+  opacity: 0.6;
 }
 
 .glow-strong {
